@@ -1,0 +1,6 @@
+# Customer reviews for the home page. The Reviews section stays hidden until
+# at least one review is added here. Only use real reviews, with the owner's okay.
+# Example:
+# - text: "They found the problem fast and explained everything."
+#   name: "Jane D."
+#   town: "Hutchinson"

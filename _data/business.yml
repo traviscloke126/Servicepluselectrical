@@ -1,11 +1,24 @@
 # ===== Service Plus Electrical — business details =====
-# Edit these and every page updates. Text in [brackets] still needs real info.
+# Edit these and every page updates.
 name: "Service Plus Electrical Solutions"
 phone: "(620) 931-0614"
 phone_link: "+16209310614"     # digits only, used for tap-to-call
-email: "[Email address]"
-hours: "[Business hours]"
+email: "info@servicepluselectrical.com"
+hours: "Mon–Fri 8 am–5 pm"
+emergency: "Emergency service available 24/7"
 city: "Hutchinson, KS"
+
+# Towns and counties served (shown on the Contact and Services pages).
+counties: "Reno, McPherson, Harvey, Rice and Kingman counties"
+towns: "Hutchinson, South Hutchinson, McPherson, Newton, Buhler, Inman, Nickerson, Haven, Burrton, Sterling, Lyons, Lindsborg, Halstead, Hesston, Moundridge, Kingman and nearby towns"
+
 # true = shows the orange CONCEPT banner and hides the site from Google.
 # Set to false when the owner approves and the site goes live.
 concept: true
+
+# ===== Quote and help-request forms =====
+# The forms run through Web3Forms (free, up to 250 messages a month, no account).
+# To turn them on: go to web3forms.com, enter the email that should receive
+# the requests, and paste the access key it emails you between the quotes below.
+# Leave it empty and the forms stay in demo mode (nothing is sent).
+form_key: ""

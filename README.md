@@ -6,16 +6,18 @@ Concept redesign for Service Plus Electrical Solutions, Hutchinson, KS. Hosted o
 
 | What | File |
 |---|---|
-| Phone, email, hours, concept banner on/off | `_data/business.yml` |
+| Phone, email, hours, service area, form key, concept banner on/off | `_data/business.yml` |
+| Customer reviews (home page section shows once one is added) | `_data/reviews.yml` |
+| Blog posts | `_posts/` (steps in `_posts/HOW-TO-ADD-A-POST.md`) |
 | Community program numbers, donate link | `_data/program.yml` |
 | Owner's story (About page) | `_includes/owner-story.md` (plain Markdown) |
 | Page text | `index.html`, `services.html`, `about.html`, `faq.html`, `contact.html` |
 | Header, footer, menu | `_layouts/default.html` |
 | Colors and fonts | `assets/style.css` (top of file) |
 
-Anything in `[brackets]` is a placeholder waiting on real info from the owner.
+Boxes with a camera icon are where the company's own photos go.
 
 ## Going live
-1. Fill in the placeholders and add real photos to `assets/images/`.
-2. In `_data/business.yml`, set `concept: false` (removes the banner and lets Google index the site).
-3. Hook up the quote form (e.g. Formspree) — it's demo-only right now.
+1. Add the company's own photos to `assets/images/` and swap them into the camera-icon boxes.
+2. Turn on the forms: get a free access key at web3forms.com for the email that should receive requests, and paste it into `form_key` in `_data/business.yml`. Until then the forms are preview-only and send nothing.
+3. In `_data/business.yml`, set `concept: false` (removes the banner and lets Google index the site).

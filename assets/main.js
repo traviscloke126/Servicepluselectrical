@@ -14,14 +14,42 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  // Quote forms (concept only — not wired to email yet)
+  // Quote and help-request forms.
+  // With a Web3Forms key set in _data/business.yml, the form has a data-endpoint
+  // and sends for real. Without one, it stays in preview mode and sends nothing.
   document.querySelectorAll('form.quote').forEach(function (form) {
+    var ok = form.querySelector('.form-ok');
+    var err = form.querySelector('.form-err');
+    var btn = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var ok = form.querySelector('.form-ok');
-      if (ok) ok.style.display = 'block';
-      form.reset();
+      if (ok) ok.style.display = 'none';
+      if (err) err.style.display = 'none';
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) {                       // preview mode
+        if (ok) ok.style.display = 'block';
+        form.reset();
+        return;
+      }
+      var data = {};
+      new FormData(form).forEach(function (v, k) {
+        data[k] = data[k] ? data[k] + ', ' + v : v;   // keeps every ticked box
+      });
+      if (btn) btn.disabled = true;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false; }); })
+        .then(function (sent) {
+          if (!sent) throw new Error('not sent');
+          if (ok) ok.style.display = 'block';
+          form.reset();
+        })
+        .catch(function () { if (err) err.style.display = 'block'; })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   });
 
@@ -31,8 +59,7 @@
   if (modal && typeof modal.showModal === 'function') {
     var open = function (e) {
       e.preventDefault();
-      var ok = modal.querySelector('.form-ok');
-      if (ok) ok.style.display = 'none';
+      modal.querySelectorAll('.form-ok, .form-err').forEach(function (m) { m.style.display = 'none'; });
       if (nav) nav.classList.remove('open');
       modal.showModal();
       var first = modal.querySelector('input');
@@ -49,7 +76,7 @@
     if (!d || typeof d.showModal !== 'function') return;
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      var ok = d.querySelector('.form-ok'); if (ok) ok.style.display = 'none';
+      d.querySelectorAll('.form-ok, .form-err').forEach(function (m) { m.style.display = 'none'; });
       d.showModal();
       var first = d.querySelector('select, input'); if (first) first.focus();
     });

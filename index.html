@@ -1,13 +1,13 @@
 ---
 layout: default
 title: "Service Plus Electrical Solutions | Electrician in Hutchinson, KS"
-description: "Residential and light commercial electrician in Hutchinson, Kansas. Troubleshooting, panel upgrades and rewiring older homes since 2011."
+description: "Residential and light commercial electrician in Hutchinson, Kansas. Troubleshooting, panel upgrades and rewiring older homes since 2018."
 nav: index.html
 ---
 
 <section class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Hutchinson, Kansas · Since 2011</span>
+    <span class="eyebrow">Hutchinson, Kansas · Since 2018</span>
     <h1>Safer homes.<br>Straight answers.</h1>
     <p class="lead">Service Plus Electrical Solutions handles residential and light commercial electrical work across south-central Kansas — from tracking down a stubborn fault to upgrading the panel in a 100-year-old house. We do it right, explain what we found, and leave the place clean.</p>
     <div class="cta"><a class="btn" href="tel:{{ site.data.business.phone_link }}">Call {{ site.data.business.phone }}</a><a class="btn ghost" href="contact.html">Request a Quote</a></div>
@@ -23,10 +23,10 @@ nav: index.html
 </div><svg class="wire" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 0, 480 46, 720 22 S 1200 4, 1440 26 L1440 46 L0 46 Z" fill="#ec8733"/></svg></section>
 
 <div class="trust"><div class="wrap">
-  <div>Since 2011<small>Serving Hutchinson</small></div>
+  <div>Since 2018<small>Serving Hutchinson</small></div>
   <div>BBB A+<small>Rated business</small></div>
   <div>Emergency Service<small>When it can't wait</small></div>
-  <div>Work Warrantied<small>[Confirm warranty terms]</small></div>
+  <div>Work Warrantied<small>Labor warranty on our work</small></div>
 </div></div>
 
 {% include program-split.html %}
@@ -56,7 +56,7 @@ nav: index.html
         <div class="value"><h3>Cleanliness</h3><p>We leave the job site cleaner than we found it.</p></div>
       </div>
     </div>
-    <div class="ph">[Photo: Service Plus technician at a panel, or company van on a job — use the company's own photos]</div>
+    <div class="ph photo-slot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Service Plus job photo goes here</span></div>
   </div>
 </div></section>
 
@@ -70,14 +70,16 @@ nav: index.html
   </div>
 </div></section>
 
+{% if site.data.reviews and site.data.reviews.size > 0 %}
 <section class="block alt"><div class="wrap">
-  <div class="section-head"><span class="eyebrow" style="color:var(--copper)">Reviews</span><h2>What customers say</h2><p>[Pull in real reviews from the company's Google Business Profile — with the owner's okay.]</p></div>
+  <div class="section-head"><span class="eyebrow" style="color:var(--copper)">Reviews</span><h2>What customers say</h2></div>
   <div class="grid g3">
-    <div class="review"><div class="stars">★★★★★</div><p>[Real customer review #1]</p><b>— [Customer name], [Town]</b></div>
-    <div class="review"><div class="stars">★★★★★</div><p>[Real customer review #2]</p><b>— [Customer name], [Town]</b></div>
-    <div class="review"><div class="stars">★★★★★</div><p>[Real customer review #3]</p><b>— [Customer name], [Town]</b></div>
+    {% for r in site.data.reviews limit:3 %}
+    <div class="review"><div class="stars">★★★★★</div><p>{{ r.text }}</p><b>— {{ r.name }}{% if r.town %}, {{ r.town }}{% endif %}</b></div>
+    {% endfor %}
   </div>
 </div></section>
+{% endif %}
 <section class="band"><div class="wrap">
   <div><h2>Something not working right?</h2><p>Flickering lights, a breaker that keeps tripping, or a panel that's seen better days — we'll find the cause.</p></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="tel:{{ site.data.business.phone_link }}">Call {{ site.data.business.phone }}</a><a class="btn ghost" href="contact.html">Request a Quote</a></div>

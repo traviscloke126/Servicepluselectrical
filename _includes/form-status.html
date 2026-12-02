@@ -1,0 +1,8 @@
+{%- if site.data.business.form_key != "" -%}
+<p class="form-note">We'll only use your details to get back to you.</p>
+    <div class="form-ok" role="status" aria-live="polite">Thanks! Your request was sent. We'll get back to you soon.</div>
+    <div class="form-err" role="alert">Sorry, that didn't send. Please try again or call {{ site.data.business.phone }}.</div>
+{%- else -%}
+<p class="form-note">Preview form — not connected yet, so nothing is sent.</p>
+    <div class="form-ok" role="status">Thanks! Your request was received. (Preview only — nothing was sent.)</div>
+{%- endif -%}

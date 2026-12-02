@@ -1,7 +1,7 @@
 # ===== Community program (nonprofit) — concept =====
 # Update these numbers as the program grows; the site shows them automatically.
 # NOTE: the numbers below are SAMPLE figures for the concept — replace with real totals.
-name: "[Program name]"            # e.g. "Safe Homes Program"
+name: "Community Program"       # placeholder name until the owner picks one
 raised: "$15,000"             # e.g. "$15,000"
 homes: "12"                   # homes made safe
 goal: "$25,000"                 # this year's goal

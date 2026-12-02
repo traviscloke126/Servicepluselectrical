@@ -3,4 +3,13 @@ description: Residential and light commercial electrician in Hutchinson, Kansas.
 baseurl: "/Servicepluselectrical"   # change to "" if moved to its own domain or a <user>.github.io repo
 url: "https://traviscloke126.github.io"
 markdown: kramdown
-exclude: [README.md]
+exclude: [README.md, _posts/HOW-TO-ADD-A-POST.md]
+
+# Blog posts: every file in _posts uses the post layout and gets a clean address.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/

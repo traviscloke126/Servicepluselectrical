@@ -1,0 +1,7 @@
+{%- comment -%} Hidden fields for Web3Forms. Only added when a form key is set in _data/business.yml. {%- endcomment -%}
+{%- if site.data.business.form_key != "" -%}
+<input type="hidden" name="access_key" value="{{ site.data.business.form_key }}">
+    <input type="hidden" name="subject" value="{{ include.subject }}">
+    <input type="hidden" name="from_name" value="{{ site.data.business.name }} website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+{%- endif -%}

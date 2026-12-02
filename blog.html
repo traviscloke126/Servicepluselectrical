@@ -1,0 +1,29 @@
+---
+layout: default
+title: "Blog | Service Plus Electrical Solutions, Hutchinson KS"
+description: "Tips, news and project stories from Service Plus Electrical Solutions in Hutchinson, Kansas."
+nav: blog.html
+---
+
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Blog</span>
+  <h1>From the job site</h1>
+  <p>Electrical tips, company news and project stories from the Service Plus team.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  {% if site.posts.size > 0 %}
+  <div class="post-list">
+    {% for post in site.posts %}
+    <article class="post-card">
+      <span class="post-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.author %} · {{ post.author }}{% endif %}</span>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p style="color:var(--muted)">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+      <a class="more" href="{{ post.url | relative_url }}">Read more →</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-note"><b>First post coming soon.</b><br>Check back for tips on keeping your home's electrical system safe.</div>
+  {% endif %}
+</div></section>
